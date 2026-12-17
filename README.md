@@ -64,6 +64,50 @@ Date: 11.17.26
 | `i2c.h` | Contains functions for initializing and managing I2C communication. |
 | `ES28.h` | Contains board-specific definitions, register configurations, and utility functions used throughout the project. |
 
+## System Architecture
 
+```mermaid
+flowchart TD
+    A[Audio Input] --> B[Python BPM Detection]
+    B -->|BLE| C[Adafruit Bluefruit LE]
+    C -->|UART| D[STM32 Nucleo-C031C6]
+    E[Potentiometer 1] -->|ADC| D
+    F[Potentiometer 2] -->|ADC| D
+    G[Sonar Sensor] -->|GPIO| D
+    D -->|GPIO| H[Alternating LEDs]
+    D -->|PWM| I[Servo Motor]
+    D -->|I2C| J[Seven-Segment Display]
+```
 
+## How It Works
+
+### 1. BPM Detection and Bluetooth Communication
+We use a Python script to extract the BPM from an audio input. The BPM is then sent over Bluetooth to the Adafruit BLE UART Friend, which passes it to the STM32 through UART.
+
+### 2. Manual BPM Control
+We wanted the metronome to work even without a Bluetooth connection. When Bluetooth is disconnected, the BPM is controlled using the first potentiometer instead.
+
+### 3. Beat Generation
+When we have a credible BPM, we calculate the time between each beat using: Beat interval (ms) = 60000 / BPM
+
+The 2 LEDs take turns lighting by toggling at the calculated interval. The servo taps at half-time, beating every other LED toggle when the green LED is on
+
+### 4. Proximity Detection
+We use the HC-SR04 sonar sensor to detect how close an object is to the metronome. When an object is close enough, the servo starts tapping.
+
+### 5. Display Control
+
+The second potentiometer lets the user switch between 3 different display modes:
+
+- BPM Mode: Shows the current BPM.
+- Beat Mode: Flashes "bEAt" in sync with the LEDs.
+- Speed Mode: Shows "FAST" or "SLO" depending on the BPM.
+
+## Challenges
+
+- One of the main challenges was getting all these components to work together while keeping the metronome running regardless of whether Bluetooth was connected.
+- We also had problems creating a super-accurate BPM detector, so our project works best with songs that have clear snares e.g. Neyo - Miss Independent at BPM 115
+
+## Demo
+https://drive.google.com/drive/folders/1TurPfZruAseBhXWQL_hRLKtVLEkeWiTx?usp=sharing 
   
