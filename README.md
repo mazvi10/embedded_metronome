@@ -88,9 +88,9 @@ We use a Python script to extract the BPM from an audio input. The BPM is then s
 We wanted the metronome to work even without a Bluetooth connection. When Bluetooth is disconnected, the BPM is controlled using the first potentiometer instead.
 
 ### 3. Beat Generation
-When we have a credible BPM, we calculate the time between each beat using: Beat interval (ms) = 60000 / BPM
+When we have a credible BPM after ~8s minimum, we calculate the time between each beat using: Beat interval (ms) = 60000 / BPM
 
-The 2 LEDs take turns lighting by toggling at the calculated interval. The servo taps at half-time, beating every other LED toggle when the green LED is on
+The 2 LEDs take turns lighting by toggling at the calculated interval. The servo taps at half-time, beating every other LED toggle when the red LED is on
 
 ### 4. Proximity Detection
 We use the HC-SR04 sonar sensor to detect how close an object is to the metronome. When an object is close enough, the servo starts tapping.
@@ -109,5 +109,6 @@ The second potentiometer lets the user switch between 3 different display modes:
 - We also had problems creating a super-accurate BPM detector, so our project works best with songs that have clear snares e.g. Neyo - Miss Independent at BPM 115
 
 ## Demo
-https://drive.google.com/drive/folders/1TurPfZruAseBhXWQL_hRLKtVLEkeWiTx?usp=sharing 
+Note: It takes about 8s for a new song's BPM to be detected
+2Pac - Hit'Em Up: https://drive.google.com/drive/folders/1TurPfZruAseBhXWQL_hRLKtVLEkeWiTx?usp=sharing 
   
